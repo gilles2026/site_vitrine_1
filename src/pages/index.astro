@@ -1,12 +1,29 @@
 ---
+import { frontmatter as t } from '../content/home.md';
+
+// Petits assistants : fabriquent les blocs répétés à partir de home.md
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const toolsHtml = t.about.tools.map((x) => '<li><span class="kw">' + esc(x.kw) + '</span> — ' + esc(x.text) + '</li>').join('');
+const factsHtml = t.about.facts.map((x) => '<span class="fact">' + esc(x) + '</span>').join('') +
+  '<span class="fact wide">' + esc(t.about.fact_wide) + ' <small>' + esc(t.about.fact_wide_note) + '</small></span>';
+const slidesHtml = t.testimonials.items.map((x) =>
+  '<div class="tslide"><p class="tq">«' + esc(x.quote) + '»<small>' + esc(x.lang_note) + '</small></p><div><strong>' + esc(x.author) + '</strong> · <span class="muted">' + esc(x.role) + '</span></div></div>').join('');
+const dotsHtml = t.testimonials.items.map((_, i) => '<button class="dot" type="button" aria-label="' + esc(t.testimonials.dot + ' ' + (i + 1)) + '"></button>').join('');
+const optionsHtml = t.form.options.map((o) => '<option value="' + esc(o.value) + '">' + esc(o.label) + '</option>').join('');
+const guideHtml = t.sguide.items.map((x) => '<button type="button" data-s="' + esc(x.id) + '"><em>' + esc(x.label) + '</em><i></i></button>').join('');
+const modulesHtml = t.modal.modules.map((m) =>
+  '<li><b>' + esc(m.title) + '</b>' + (m.note ? ' ' + esc(m.note) : '') +
+  (m.items.length ? ' <ul>' + m.items.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') + '</li>').join('');
+const footMotto = t.footer.motto.replace(/\.$/, '<span class="sep">.</span>');
+const dataJson = JSON.stringify(t).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gilles F. — KI-Facilitator &amp; Trainer</title>
-<meta name="description" content="KI verstehen und anwenden: Workshops und Einzelbegleitung für Unternehmer:innen in Wien — praxisnah, verständlich und sinnvoll.">
+<title>{t.meta.title}</title>
+<meta name="description" content={t.meta.description}>
 <meta name="theme-color" content="#1F3A5F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -590,29 +607,29 @@
 </head>
 <body id="top" class="marine acc-b">
 
-<a href="#main" class="skip-link">Zum Inhalt springen</a>
+<a href="#main" class="skip-link">{t.skip}</a>
 
 <header class="site-nav">
   <div class="nav-inner">
     <a href="#top" class="nav-name" aria-label="Gilles F.">Gilles F<span class="pt" aria-hidden="true"></span></a>
     <nav>
       <ul class="nav-links">
-        <li><a href="#top">Mein Angebot</a></li>
-        <li><a href="#ueber-mich">Über mich</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#top">{t.nav.angebot}</a></li>
+        <li><a href="#ueber-mich">{t.nav.about}</a></li>
+        <li><a href="#testimonials">{t.nav.testimonials}</a></li>
+        <li><a href="#kontakt">{t.nav.contact}</a></li>
       </ul>
     </nav>
     <div class="nav-trailing">
-      <a href="mailto:gilles.forestier@icloud.com" class="nav-contact">E-Mail</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
+      <a href={`mailto:${t.contact.email}`} class="nav-contact">{t.nav.email}</a>
+      <button class="nav-toggle" id="navToggle" aria-label={t.nav.menu_open} aria-expanded="false"><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#top">Mein Angebot</a>
-    <a href="#ueber-mich">Über mich</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="#top">{t.nav.angebot}</a>
+    <a href="#ueber-mich">{t.nav.about}</a>
+    <a href="#testimonials">{t.nav.testimonials}</a>
+    <a href="#kontakt">{t.nav.contact}</a>
   </div>
 </header>
 
@@ -622,20 +639,20 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <h1>KI verstehen &amp; anwenden</h1>
-        <p class="audience">Für Bildung und Unternehmen in Wien.</p>
+        <h1>{t.hero.h1}</h1>
+        <p class="audience">{t.hero.audience}</p>
         <div class="hero-tags" id="tags">
-          <button type="button" class="hero-tag" data-target="bildung">Bildung <span class="arrow">→</span></button>
-          <button type="button" class="hero-tag" data-target="biz">Unternehmer:innen <span class="arrow">→</span></button>
+          <button type="button" class="hero-tag" data-target="bildung">{t.hero.tag_bildung} <span class="arrow">→</span></button>
+          <button type="button" class="hero-tag" data-target="biz">{t.hero.tag_biz} <span class="arrow">→</span></button>
         </div>
-        <p class="identity">Gilles F. — KI-Facilitator &amp; Trainer</p>
+        <p class="identity">{t.hero.identity}</p>
         <div class="hero-ctas">
-          <a href="mailto:gilles.forestier@icloud.com" class="btn btn-primary">Kontakt aufnehmen</a>
+          <a href={`mailto:${t.contact.email}`} class="btn btn-primary">{t.hero.cta}</a>
         </div>
-        <p class="signature">Die KI als Verstärker: Ihrer Kreativität, Ihrer Wirkung, Ihres Lernens.</p>
+        <p class="signature">{t.hero.signature}</p>
       </div>
       <div class="portrait-frame">
-        <div class="portrait-label">Porträt<br>folgt in Kürze</div>
+        <div class="portrait-label" set:html={t.portrait}></div>
       </div>
     </div>
   </section>
@@ -649,112 +666,94 @@
   <!-- D · Über mich -->
   <section id="ueber-mich" class="about-section">
     <div class="wrap about-inner">
-      <a class="backlink" id="bl1" href="#" hidden>← Zurück zu Ihrem Angebot</a>
-      <div class="section-label">Über mich</div>
-      <h2>Struktur trifft Menschlichkeit</h2>
+      <a class="backlink" id="bl1" href="#" hidden>{t.shared.back_offer}</a>
+      <div class="section-label">{t.about.label}</div>
+      <h2>{t.about.title}</h2>
       <div class="dlead">
-        <p class="d01">Ich bin Gilles F. — KI-Facilitator &amp; Trainer, seit 2006 in Wien.</p>
-        <a class="lnk" href="https://www.linkedin.com/in/gilles-forestier-04261b1" target="_blank" rel="noopener"><span class="lt">LinkedIn</span><span class="ar" aria-hidden="true">→</span></a>
+        <p class="d01">{t.about.intro}</p>
+        <a class="lnk" href={t.contact.linkedin} target="_blank" rel="noopener"><span class="lt">{t.about.linkedin_label}</span><span class="ar" aria-hidden="true">→</span></a>
       </div>
 
       <div class="dsec">
-        <div class="dlab">Mein Ansatz</div>
-        <p>Ich sehe KI als Werkzeug im Dienst des Menschen. Mit den richtigen Techniken eingesetzt, ist sie eine wertvolle und leistungsstarke Hilfe. Mit einem klaren Ziel führt sie Sie genau dorthin. Ohne Ziel können Sie sich schnell verlieren. Meine Überzeugung: Wer Potenzial und Grenzen der KI kennt, Techniken beherrscht und mutige Ideen hat, erzielt tolle Ergebnisse.</p>
+        <div class="dlab">{t.about.approach_label}</div>
+        <p>{t.about.approach}</p>
       </div>
 
       <div class="dsec">
-        <div class="dlab">Meine Werkzeuge</div>
-        <ul class="wl">
-          <li><span class="kw">Struktur &amp; Zielorientierung</span> — Ingenieur (Mines de Paris, französische Grande École), 20 Jahre Projektleitung im sicherheitskritischen Bereich (Luftfahrt). So wie ich Struktur in meine Gedanken bringe, so führe ich das Tool zu meinen Zielen.</li>
-          <li><span class="kw">Begleitung &amp; Zuhören</span> — Coaching-Ausbildung (EFPP), Teammoderation, gewaltfreie Kommunikation (GFK).</li>
-          <li><span class="kw">Kompetenz</span> — zertifizierter AI Officer (WIFI Wien).</li>
-          <li><span class="kw">Werte</span> — Tech mit Sinn (nach dem Ansatz des Digital Humanism®).</li>
-        </ul>
+        <div class="dlab">{t.about.tools_label}</div>
+        <ul class="wl" set:html={toolsHtml}></ul>
       </div>
 
       <div class="dsec">
-        <div class="dlab">Mein Weg</div>
-        <p>Die eigene Praxis mit KI hat mir Türen geöffnet, die überraschend und für mich bedeutsam waren: ein eigenes Lernsystem, um meine Coaching-Kenntnisse zu vertiefen, ein Werkzeug für Eltern, das sie im Umgang ihrer Kinder mit dem Smartphone begleitet — und vieles mehr. Aus Freude am Vermitteln und Begleiten und aus dem Wunsch, die Kreativität zu erkunden, die jede:r in sich trägt, ist ganz natürlich das Workshop-Format entstanden, das ich hier anbiete.</p>
+        <div class="dlab">{t.about.way_label}</div>
+        <p>{t.about.way}</p>
       </div>
 
       <div class="devise">
-        
-        <p class="l12"><span class="ln">Menschliche Kreativität verdient es, gestärkt zu werden.</span><span class="ln">Wir bringen KI zu Ihnen — gezielt dafür.</span></p>
-        <p class="l3">Lernen Sie, KI effizient, sicher und sinnvoll einzusetzen.</p>
+        <p class="l12"><span class="ln">{t.about.devise1}</span><span class="ln">{t.about.devise2}</span></p>
+        <p class="l3">{t.about.devise3}</p>
       </div>
-      <div class="facts6">
-        <span class="fact">20+ Jahre Projektleitung</span>
-        <span class="fact">Interkulturelle Erfahrung</span>
-        <span class="fact">Auf Deutsch, Französisch oder Englisch</span>
-        <span class="fact wide">Mitgründer von DigiSafe <small>(Sensibilisierung rund um Smartphones und Kinder)</small></span>
-      </div>
+      <div class="facts6" set:html={factsHtml}></div>
       <div class="about-cta">
-        <a href="mailto:gilles.forestier@icloud.com" class="btn btn-primary">Erstgespräch vereinbaren</a>
-        <span class="small">Erstgespräch 20 Minuten, kostenlos und unverbindlich · Antwort innerhalb von 48 Stunden</span>
+        <a href={`mailto:${t.contact.email}`} class="btn btn-primary">{t.shared.first_call}</a>
+        <span class="small">{t.shared.first_note}</span>
       </div>
     </div>
   </section>
 
   <section id="testimonials">
     <div class="wrap tcar">
-      <a class="backlink" id="bl2" href="#" hidden style="color:#fff">← Zurück zu Ihrem Angebot</a><br>
-      <div class="section-label">Testimonials</div>
-      <h2>Stimmen aus den Workshops</h2>
+      <a class="backlink" id="bl2" href="#" hidden style="color:#fff">{t.shared.back_offer}</a><br>
+      <div class="section-label">{t.testimonials.label}</div>
+      <h2>{t.testimonials.title}</h2>
       <div class="tview">
-        <button class="tarrow" id="tprev" type="button" aria-label="Vorheriges Testimonial"><svg viewBox="0 0 30 56" aria-hidden="true"><polyline points="26,3 4,28 26,53"/></svg></button>
+        <button class="tarrow" id="tprev" type="button" aria-label={t.testimonials.prev}><svg viewBox="0 0 30 56" aria-hidden="true"><polyline points="26,3 4,28 26,53"/></svg></button>
         <div class="tvp">
-          <div class="ttrack" id="ttrack">
-            <div class="tslide"><p class="tq">«Ich empfehle Gilles wärmstens. Er erklärt klar und strukturiert, wie man KI bestmöglich einsetzt — in einem sehr professionellen und angenehmen Rahmen, der jedem Zeit lässt, verschiedene Aspekte anhand konkreter Übungen zu erkunden: Prompt-to-Prompt, eine interaktive Webseite generieren, eine Präsentation mit Gamma erstellen. Fragen sind jederzeit willkommen.»<small>(Original: FR)</small></p><div><strong>Céline X.</strong> · <span class="muted">HR — Teilnehmerin, Workshop A.I., Ai, Aie! (Mai 2026)</span></div></div><div class="tslide"><p class="tq">«Die Fortbildung hat mir geholfen, die Möglichkeiten der KI besser zu verstehen und Sicherheit im täglichen Umgang damit zu gewinnen. Sie hat mir neue Perspektiven eröffnet — beruflich wie privat. Ich gehe mit konkreten Werkzeugen, vielen Ideen und der Lust, weiter zu erkunden. Die Pädagogik, die Verfügbarkeit und die vielen konkreten Beispiele haben das Lernen klar, motivierend und angenehm gemacht.»<small>(Original: FR)</small></p><div><strong>Manel P.</strong> · <span class="muted">Grafikerin — Teilnehmerin, Workshop A.I., Ai, Aie! (Mai 2026)</span></div></div><div class="tslide"><p class="tq">«Ich habe alle vier Module besucht und empfehle sie ohne Zögern. In einer kleinen Gruppe von acht Personen ist die Atmosphäre ideal, um frei Fragen zu stellen und im eigenen Tempo voranzukommen. Was mir besonders gefallen hat: Man lernt nicht nur, einen Prompt zu schreiben — man lernt vor allem, die KI zu hinterfragen und sie mit Abstand zu nutzen. Genau das macht den Unterschied. Ich gehe mit konkreten Werkzeugen, die ich schon am nächsten Tag einsetze.»<small>(Original: FR)</small></p><div><strong>Agathe G.</strong> · <span class="muted">Coach — Teilnehmerin, Workshop A.I., Ai, Aie! (Mai 2026)</span></div></div><div class="tslide"><p class="tq">«Gilles F. konnte seine Module zur Einführung in die künstliche Intelligenz im Frühjahr 2026 einem Mitarbeiter des Institut français d'Autriche vorstellen. Dieser Austausch hat sich im Rahmen unserer administrativen Aufgaben als nützlich erwiesen.»<small>(Original: FR)</small></p><div><strong>Institut français d'Autriche</strong> · <span class="muted">Teilnehmer, Workshop A.I., Ai, Aie! (Mai 2026)</span></div></div>
-          </div>
+          <div class="ttrack" id="ttrack" set:html={slidesHtml}></div>
         </div>
-        <button class="tarrow" id="tnext" type="button" aria-label="Nächstes Testimonial"><svg viewBox="0 0 30 56" aria-hidden="true"><polyline points="4,3 26,28 4,53"/></svg></button>
+        <button class="tarrow" id="tnext" type="button" aria-label={t.testimonials.next}><svg viewBox="0 0 30 56" aria-hidden="true"><polyline points="4,3 26,28 4,53"/></svg></button>
       </div>
-      <div class="dots" id="tdots">
-        <button class="dot" type="button" aria-label="Testimonial 1"></button><button class="dot" type="button" aria-label="Testimonial 2"></button><button class="dot" type="button" aria-label="Testimonial 3"></button><button class="dot" type="button" aria-label="Testimonial 4"></button>
-      </div>
+      <div class="dots" id="tdots" set:html={dotsHtml}></div>
     </div>
   </section>
 
   <section id="kontakt" class="contact-section">
     <div class="wrap contact-grid">
       <div class="contact-info">
-        <div class="section-label">Kontakt</div>
-        <h2>Interesse geweckt?<br>Kontaktieren Sie mich</h2>
-        <p>Ob Schule, Unternehmen oder privates Anliegen — ich freue mich auf Ihre Nachricht.</p>
-        <p class="contact-reassurance">Antwort innerhalb von 48 Stunden. Das erste Gespräch (20 Minuten) ist unverbindlich und kostenlos.</p>
-        <div class="contact-detail"><span class="lbl">E-Mail</span>gilles.forestier@icloud.com</div>
-        <div class="contact-detail"><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/gilles-forestier-04261b1" class="plain" target="_blank" rel="noopener">linkedin.com/in/gilles-forestier-04261b1</a></div>
+        <div class="section-label">{t.contact.label}</div>
+        <h2 set:html={t.contact.title}></h2>
+        <p>{t.contact.text}</p>
+        <p class="contact-reassurance">{t.contact.reassurance}</p>
+        <div class="contact-detail"><span class="lbl">{t.contact.email_label}</span>{t.contact.email}</div>
+        <div class="contact-detail"><span class="lbl">{t.contact.linkedin_label}</span><a href={t.contact.linkedin} class="plain" target="_blank" rel="noopener">{t.contact.linkedin_display}</a></div>
       </div>
       <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="kontaktForm">
         <input type="hidden" name="form-name" value="kontakt">
-        <p hidden><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+        <p hidden><label>{t.form.honeypot} <input name="bot-field"></label></p>
         <div class="field">
-          <label for="name">Name</label>
+          <label for="name">{t.form.name}</label>
           <input type="text" id="name" name="name" required>
         </div>
         <div class="field">
-          <label for="email">E-Mail</label>
+          <label for="email">{t.form.email}</label>
           <input type="email" id="email" name="email" required>
         </div>
         <div class="field">
-          <label for="org">Schule/Organisation <span class="opt">(optional)</span></label>
+          <label for="org">{t.form.org} <span class="opt">{t.form.org_optional}</span></label>
           <input type="text" id="org" name="organisation">
         </div>
         <div class="field">
-          <label for="audience">Ich interessiere mich für</label>
+          <label for="audience">{t.form.audience_label}</label>
           <select id="audience" name="interesse" required>
-            <option value="" disabled selected>Bitte wählen</option>
-            <option value="schule">Schule</option>
-            <option value="nachhilfe">Schüler:in / Nachhilfe</option>
-            <option value="unternehmen">Unternehmen / Selbstständigkeit</option>
-            <option value="sonstiges">Sonstiges</option>
+            <option value="" disabled selected>{t.form.audience_placeholder}</option>
+            <Fragment set:html={optionsHtml} />
           </select>
         </div>
         <div class="field">
-          <label for="msg">Nachricht</label>
+          <label for="msg">{t.form.message}</label>
           <textarea id="msg" name="nachricht" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary submit-btn">Nachricht senden</button>
+        <button type="submit" class="btn btn-primary submit-btn">{t.form.submit}</button>
         <p class="small" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -767,53 +766,37 @@
 <footer>
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <a href="#top" class="footer-back-top" aria-label="Nach oben scrollen">Gilles F<span class="pt" aria-hidden="true"></span></a>
-      <div class="footer-motto">Ermöglichen, Verbinden, Erkunden<span class="sep">.</span></div>
+      <a href="#top" class="footer-back-top" aria-label={t.footer.back_top}>Gilles F<span class="pt" aria-hidden="true"></span></a>
+      <div class="footer-motto" set:html={footMotto}></div>
     </div>
     <div class="footer-meta">
-      <div>E-Mail: <a href="mailto:gilles.forestier@icloud.com">gilles.forestier@icloud.com</a></div>
-      <div>LinkedIn: <a href="https://www.linkedin.com/in/gilles-forestier-04261b1" target="_blank" rel="noopener">linkedin.com/in/gilles-forestier-04261b1</a></div>
-      <div><a href="/impressum">Impressum</a></div>
-      <div>© Gilles F. 2026</div>
+      <div>{t.footer.email_label} <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></div>
+      <div>{t.footer.linkedin_label} <a href={t.contact.linkedin} target="_blank" rel="noopener">{t.contact.linkedin_display}</a></div>
+      <div><a href={t.footer.impressum_url}>{t.footer.impressum}</a></div>
+      <div>{t.footer.copyright}</div>
     </div>
   </div>
 </footer>
 
-<nav class="sguide" id="sguide" aria-label="Seitenführer">
-  <button type="button" data-s="sec-c2"><em>Ihre Situation</em><i></i></button>
-  <button type="button" data-s="sec-c3"><em>Angebote</em><i></i></button>
-  <button type="button" data-s="sec-c4"><em>Format</em><i></i></button>
-  <button type="button" data-s="sec-c10"><em>Kund:innen</em><i></i></button>
-  <button type="button" data-s="sec-c6"><em>Erstgespräch</em><i></i></button>
-</nav>
+<nav class="sguide" id="sguide" aria-label={t.sguide.aria} set:html={guideHtml}></nav>
 
 <div class="modal" id="modal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle">
-    <button type="button" class="mx" id="mx" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
-    <h3 id="mtitle">Beispielprogramm — Workshop A.I., Ai, Aie!</h3>
-    <p class="mintro">Ein Beispiel aus der Praxis (4 Module, Mai 2026). Ihr Programm erarbeiten wir gemeinsam, passend zu Ihrem Bedarf.</p>
-    <ol class="mods">
-      <li><b>Gute Prompts formulieren</b></li>
-      <li><b>Custom GPTs erstellen</b> (für wiederkehrende Aufgaben)
-        <ul><li>z. B. GPT-Tutor (um ein Werkzeug zu lernen), GPT-Reiseführer, …</li></ul></li>
-      <li><b>Build-Modus und Vergleich verschiedener LLMs</b>
-        <ul><li>eine dynamische Webseite erstellen (mit AI Studio)</li>
-        <li>z. B.: „Erstelle mir einen Vergleich der KI-Tools als dynamische Webseite“</li>
-        <li>vergleichen: ChatGPT, Gemini, Claude</li></ul></li>
-      <li><b>KI-Superkräfte und weitere KI-Tools</b>
-        <ul><li>eine Präsentation erstellen (mit Gamma)</li>
-        <li>einen Podcast erstellen, gezielt in ausgewählten Quellen recherchieren (mit NotebookLM)</li>
-        <li>und einige weitere Superkräfte — lassen Sie sich überraschen …</li></ul></li>
-    </ol>
+    <button type="button" class="mx" id="mx" aria-label={t.modal.close}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <h3 id="mtitle">{t.modal.title}</h3>
+    <p class="mintro">{t.modal.intro}</p>
+    <ol class="mods" set:html={modulesHtml}></ol>
     <div class="mact">
-      <a class="lnk" href="https://www.vienneaccueil.net/A-I-Ai-Aie" target="_blank" rel="noopener"><span class="lt">Zum vollständigen Programm (externe Seite, auf Französisch)</span><span class="ar" aria-hidden="true">→</span></a>
+      <a class="lnk" href={t.modal.link_url} target="_blank" rel="noopener"><span class="lt">{t.modal.link_text}</span><span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </div>
 
-<div class="mcta"><a class="btn btn-primary" href="mailto:gilles.forestier@icloud.com">Erstgespräch vereinbaren</a></div>
+<div class="mcta"><a class="btn btn-primary" href={`mailto:${t.contact.email}`}>{t.shared.first_call}</a></div>
 
-<noscript><p style="padding:24px;text-align:center">Diese Seite benötigt JavaScript, um die Angebote anzuzeigen.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">{t.shared.noscript}</p></noscript>
+
+<script type="application/json" id="app-data" set:html={dataJson}></script>
 
 <script>
 (function () {
@@ -821,27 +804,13 @@
   var FULL = '(min-width:961px) and (min-height:600px)';
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
-  function rid(x) { return ''; }
-  function ridp(x) { return ''; }
+  var D = JSON.parse(document.getElementById('app-data').textContent);
 
   /* état : « biz » par défaut (point de départ = Unternehmer:innen) */
   var S = { target: 'biz', profile: 'epu', testi: 0, from: null }, going = false;
 
   /* ---------- CONTENU : C2 (Besoins) ---------- */
-  var PROFILES = {
-    epu: { label: 'Selbstständig / EPU', sub: 'Allein im Geschäft', k: 'e',
-      spec: 'Ihr Anliegen ist speziell, die Möglichkeiten sind unüberschaubar: Sie wünschen sich jemanden, der Sie an die Hand nimmt.' },
-    kmu: { label: 'KMU', sub: 'Mit Team und Mitarbeitenden', k: 'k',
-      spec: 'Ihre Mitarbeitenden nutzen KI bereits — jede:r anders. Sie möchten einen Rahmen geben, der zu Ihnen und zu Ihren Werten passt.' },
-    gruender: { label: 'Gründer:in', sub: 'Ich baue gerade auf', k: 'g',
-      spec: 'Sie benötigen präzise, verlässliche und umsetzbare Informationen — kann KI Sie dabei unterstützen? Wenn ja, wobei und wie?' }
-  };
-  var COMMON = [
-    'Ihnen fehlt die Zeit, sich selbst in KI einzuarbeiten — und Sie möchten keine Chancen verpassen.',
-    'Sie sehen, dass KI Zeitgewinn ohne Qualitätsverlust ermöglichen kann — doch wie geht das konkret?',
-    'Die am Markt verfügbaren Angebote sind entweder zu technisch oder zu allgemein.',
-    'Sie fragen sich: Soll ich das? Darf ich das mit KI überhaupt tun? KI willkürlich anzuwenden ist Ihnen unbehaglich — doch wie gelingt es richtig?'
-  ];
+  var PROFILES = D.profiles, COMMON = D.needs;
   var SEC = ['sec-c2', 'sec-c3', 'sec-c4', 'sec-c10', 'sec-c6'];
 
   /* ---------- défilement ---------- */
@@ -867,20 +836,20 @@
   function renderHome() {
     var blk = $('blk'); blk.innerHTML = '';
     if (S.target === 'biz') {
-      blk.appendChild(el('div', 'section-label', rid('C1.1') + 'Für Unternehmer:innen'));
-      blk.appendChild(el('h2', '', 'KI, die in Ihrem Arbeitsalltag ankommt'));
-      blk.appendChild(el('p', 'sub', 'Ich bin …'));
-            var pc = el('div', 'pcards');
+      blk.appendChild(el('div', 'section-label', D.home.biz_label));
+      blk.appendChild(el('h2', '', D.home.biz_title));
+      blk.appendChild(el('p', 'sub', D.home.pick));
+      var pc = el('div', 'pcards');
       ['epu', 'kmu', 'gruender'].forEach(function (k) {
         var b = el('button', 'pcard', '<strong>' + PROFILES[k].label + '</strong><span>' + PROFILES[k].sub + '</span>');
         b.type = 'button'; b.onclick = function () { goProfile(k, b); };
         pc.appendChild(b);
       });
       blk.appendChild(pc);
-      blk.appendChild(el('p', 'hint', 'Wählen Sie Ihr Profil — dann zeigen wir Ihnen, was zu Ihnen passt.'));
+      blk.appendChild(el('p', 'hint', D.home.hint));
     } else {
-      blk.appendChild(el('div', 'section-label', 'Für Bildung'));
-      blk.appendChild(el('h2', 'wrapok', 'In Vorbereitung — bald finden Sie hier ein Angebot für Sie.'));
+      blk.appendChild(el('div', 'section-label', D.home.bildung_label));
+      blk.appendChild(el('h2', 'wrapok', D.home.bildung_soon));
     }
   }
   function goProfile(k, card) {
@@ -919,14 +888,13 @@
       return '<button type="button" class="pcard' + (on ? ' sel' : '') + '" aria-pressed="' + on + '" data-p="' + k + '"><strong>' + PROFILES[k].label + '</strong><span>' + PROFILES[k].sub + '</span></button>';
     }).join('');
     var Pf = PROFILES[S.profile];
-    var items = ['<div class="need">' + rid('C2.5' + Pf.k) + Pf.spec + '</div>'];
-    COMMON.forEach(function (x, i) { items.push('<div class="need">' + rid('C2.' + (i + 1)) + x + '</div>'); });
+    var items = ['<div class="need">' + Pf.spec + '</div>'];
+    COMMON.forEach(function (x) { items.push('<div class="need">' + x + '</div>'); });
     $('needs').innerHTML = items.join('');
   }
 
   function lnk(label) { return '<span class="lt">' + label + '</span><span class="ar" aria-hidden="true">→</span>'; }
-  var NEXTL = { 1: 'Weiter zu den Angeboten', 2: 'Weiter zum Format', 3: 'Weiter zu den Kund:innen', 4: 'Weiter zum Erstgespräch' };
-  var PREVL = { 0: 'Zurück zu Ihrer Situation', 1: 'Zurück zu den Angeboten', 2: 'Zurück zum Format', 3: 'Zurück zu den Kund:innen' };
+  var NEXTL = [null].concat(D.page.next), PREVL = D.page.prev;
   function addNext(sec, idx) {
     var b = el('button', 'nextbtn', '<span>' + NEXTL[idx] + '</span><i aria-hidden="true">↓</i>');
     b.type = 'button'; b.setAttribute('aria-label', NEXTL[idx]);
@@ -952,23 +920,27 @@
     ps.forEach(function (p) { p.style.minHeight = mh + 'px'; });
   }
 
+  function kv(list) { return list.map(function (x) { return '<li><b>' + x.k + '</b> — ' + x.t + '</li>'; }).join(''); }
+  function li(list) { return list.map(function (x) { return '<li>' + x + '</li>'; }).join(''); }
+
   function buildPage() {
     var pg = $('ppage'); pg.innerHTML = '';
+    var P = D.page, c3 = P.c3, c4 = P.c4, c10 = P.c10, c6 = P.c6;
 
     /* C1.3 · tête de page */
     pg.appendChild(el('section', 'phead',
       '<div class="wrap">' +
-        '<a class="back" href="#referenzen">← Zur Startseite (anderes Profil wählen)</a>' +
-        '<div class="section-label">' + rid('C1.3') + 'Für Unternehmer:innen</div>' +
-        '<h1>Mehr Zeit für Ihr Kerngeschäft — mit KI, die zu Ihnen passt</h1>' +
-        '<p class="lead">Praxisnah, verständlich und sinnvoll.</p>' +
+        '<a class="back" href="#referenzen">' + P.back + '</a>' +
+        '<div class="section-label">' + P.label + '</div>' +
+        '<h1>' + P.h1 + '</h1>' +
+        '<p class="lead">' + P.lead + '</p>' +
       '</div>'));
 
     /* C2 · Besoins */
     var s2 = el('section', 'band alt',
       '<div class="wrap">' +
-        '<p class="ask">Ich bin …</p><div class="pcards" id="pf"></div>' +
-        '<h2 class="afterpf">' + rid('C2') + 'Was Sie gerade beschäftigt</h2>' +
+        '<p class="ask">' + P.c2.ask + '</p><div class="pcards" id="pf"></div>' +
+        '<h2 class="afterpf">' + P.c2.title + '</h2>' +
         '<div id="needs"></div>' +
       '</div>');
     s2.id = 'sec-c2'; pg.appendChild(s2);
@@ -976,101 +948,65 @@
     /* C3 · Solutions */
     var s3 = el('section', 'band',
       '<div class="wrap">' +
-        '<h2>' + rid('C3') + 'So bekommen Sie Unterstützung</h2>' +
-        '<p class="intro">Wählen Sie das Angebot, das Ihnen entspricht.</p>' +
+        '<h2>' + c3.title + '</h2>' +
+        '<p class="intro">' + c3.intro + '</p>' +
         '<div class="offers">' +
           '<div class="offer">' +
-            '<h3>' + rid('C3.1') + 'Praxis-Kit KI</h3>' +
-            '<p class="osub">KI erkunden, kompetent anwenden … und mehr Zeit für Ihr Kerngeschäft gewinnen.</p>' +
-            '<ul class="kwl">' +
-              '<li><b>Kompetenz</b> — KI-Kompetenz (AI Literacy) gewinnen, verständlich und pädagogisch vermittelt.</li>' +
-              '<li><b>Qualität</b> — hochwertige Ergebnisse bei Recherche und Dokumenten.</li>' +
-              '<li><b>Effizienz</b> — Aufgaben schneller und kostengünstiger erledigen.</li>' +
-              '<li><b>Orientierung</b> — KI-Potenzial verstehen, Risiken erkennen und einordnen.</li>' +
-              '<li><b>Kontrolle</b> — Stolpersteine vermeiden und mehr Wirkung gewinnen, ohne an Substanz zu verlieren.</li>' +
-            '</ul>' +
-            '<div class="tcap">Praxisbeispiele</div>' +
-            '<div class="chips"><span class="chip ex">Marktbeobachtung als Routine</span><span class="chip ex">Finanzierungsdossier</span></div>' +
+            '<h3>' + c3.offer1.title + '</h3>' +
+            '<p class="osub">' + c3.offer1.sub + '</p>' +
+            '<ul class="kwl">' + kv(c3.offer1.items) + '</ul>' +
+            '<div class="tcap">' + c3.offer1.examples_label + '</div>' +
+            '<div class="chips">' + c3.offer1.examples.map(function (x) { return '<span class="chip ex">' + x + '</span>'; }).join('') + '</div>' +
           '</div>' +
           '<div class="offer">' +
-            '<h3>' + rid('C3.2') + 'KI-Lösungen für Ihren Bedarf — nach Maß</h3>' +
-            '<p class="osub">Sie wünschen eine individuelle Begleitung — bei Ihren eigenen Anliegen.</p>' +
-            '<ul class="kwl">' +
-              '<li><b>Vertiefen</b> — ein bestimmtes Thema genauer unter die Lupe nehmen.</li>' +
-              '<li><b>Praxisfälle</b> — das Gelernte an Ihren eigenen Fällen umsetzen.</li>' +
-            '</ul>' +
+            '<h3>' + c3.offer2.title + '</h3>' +
+            '<p class="osub">' + c3.offer2.sub + '</p>' +
+            '<ul class="kwl">' + kv(c3.offer2.items) + '</ul>' +
           '</div>' +
         '</div>' +
       '</div>');
     s3.id = 'sec-c3'; pg.appendChild(s3);
 
     /* C4 · Concrètement : 2 boutons, contenu au clic */
+    function panel(id, tab, f) {
+      return '<div class="offer tpanel" role="tabpanel" id="' + id + '" aria-labelledby="' + tab + '" hidden>' +
+        '<h3 class="ponly">' + f.name + '</h3><p class="osub ponly">' + f.sub + '</p>' +
+        '<div class="pcols"><div>' +
+          '<p class="grp">' + c4.how_label + '</p>' +
+          '<ul class="kwl">' + kv(f.how) + '</ul></div><div>' +
+          '<p class="grp">' + c4.gain_label + '</p>' +
+          '<ul class="dotl">' + li(f.gain) + '</ul></div></div>' +
+      '</div>';
+    }
     var s4 = el('section', 'band alt',
       '<div class="wrap">' +
-        '<h2>' + rid('C4') + 'Konkret: So sieht Ihre persönliche Weiterbildung aus</h2>' +
-        '<p class="intro">' + rid('C4.0') + 'Als Nächstes: Wählen Sie das Format, das zu Ihnen passt — Einzelbegleitung (1:1) oder Gruppe.</p>' +
+        '<h2>' + c4.title + '</h2>' +
+        '<p class="intro">' + c4.intro + '</p>' +
         '<div class="fmts idle" role="tablist" id="ctabs">' +
-          '<button type="button" class="fmt" role="tab" id="tab1" aria-selected="false" aria-controls="tp1"><strong>' + rid('C4.1') + 'Einzelbegleitung (1:1)</strong><span>Maximale Flexibilität — so nah wie möglich an Ihren Bedürfnissen und Ihrem Rhythmus.</span></button>' +
-          '<button type="button" class="fmt" role="tab" id="tab2" aria-selected="false" aria-controls="tp2"><strong>' + rid('C4.2') + 'Gruppe</strong><span>Maximale Wirkung im Team — mit gemeinsamem Verständnis und gemeinsamer Sprache</span></button>' +
+          '<button type="button" class="fmt" role="tab" id="tab1" aria-selected="false" aria-controls="tp1"><strong>' + c4.one.name + '</strong><span>' + c4.one.sub + '</span></button>' +
+          '<button type="button" class="fmt" role="tab" id="tab2" aria-selected="false" aria-controls="tp2"><strong>' + c4.group.name + '</strong><span>' + c4.group.sub + '</span></button>' +
         '</div>' +
-        '<div class="offer tpanel" role="tabpanel" id="tp1" aria-labelledby="tab1" hidden>' +
-          '<h3 class="ponly">Einzelbegleitung (1:1)</h3><p class="osub ponly">Maximale Flexibilität — so nah wie möglich an Ihren Bedürfnissen und Ihrem Rhythmus.</p>' +
-          '<div class="pcols"><div>' +
-            '<p class="grp">Wie läuft es ab?</p>' +
-            '<ul class="kwl">' +
-              '<li><b>Ist-Zustand</b> — wir klären, wo Sie gerade stehen.</li>' +
-              '<li><b>Soll-Zustand</b> — ein breiter Lernweg zum Entdecken oder ein konkreter Anwendungsfall im Fokus. Sie geben Ihr Ziel vor.</li>' +
-              '<li><b>Rhythmus</b> — angepasst an Ihre Verfügbarkeit, Ihre Ziele und Ihren Zeitplan: in Blöcken von 2 Stunden oder halben Tagen.</li>' +
-              '<li><b>Methode</b> — abwechselnd Präsentation und praktische Übungen.</li>' +
-            '</ul></div><div>' +
-            '<p class="grp">Was Sie mitnehmen</p>' +
-            '<ul class="dotl">' +
-              '<li>Sie bauen Kompetenz auf — genau dort, wo Sie es wünschen.</li>' +
-              '<li>Sie verstehen das Potenzial der KI und ihre Möglichkeiten für Ihre Anwendungsfälle.</li>' +
-              '<li>Sie sind autonom — Sie beherrschen die KI selbst.</li>' +
-            '</ul></div></div>' +
-        '</div>' +
-        '<div class="offer tpanel" role="tabpanel" id="tp2" aria-labelledby="tab2" hidden>' +
-          '<h3 class="ponly">Gruppe</h3><p class="osub ponly">Maximale Wirkung im Team — mit gemeinsamem Verständnis und gemeinsamer Sprache</p>' +
-          '<div class="pcols"><div>' +
-            '<p class="grp">Wie läuft es ab?</p>' +
-            '<ul class="kwl">' +
-              '<li><b>Ist-Zustand</b> — der einzelnen Teilnehmenden.</li>' +
-              '<li><b>Soll-Zustand</b> — der Gruppe. Welches Ziel? Ein allgemeines Programm zum Kompetenzaufbau? Gezielt auf bestimmte Schwerpunktthemen? Oder konkrete Anwendungsfälle, die gemeinsam bearbeitet werden?</li>' +
-              '<li><b>Methode</b> — abwechselnd Präsentation und praktische Übungen.</li>' +
-              '<li><b>Format</b> — kompakt (halber oder ganzer Tag) oder als Zyklus (5 × 2 Stunden). Auch maßgeschneidert.</li>' +
-            '</ul></div><div>' +
-            '<p class="grp">Was Sie mitnehmen</p>' +
-            '<ul class="dotl">' +
-              '<li>Alle Teilnehmenden erreichen ein einheitliches Kompetenzniveau. Wer Schwerpunkte hat, kommt zugleich tiefer voran.</li>' +
-              '<li>Jede:r erkennt die Möglichkeiten, die die KI im eigenen Bereich bietet — und bekommt das Werkzeug, um sie umzusetzen.</li>' +
-              '<li>Die Gruppe kommt gemeinsam voran — mit einer gemeinsamen Sprache für die KI und ihre Möglichkeiten.</li>' +
-            '</ul></div></div>' +
-        '</div>' +
-        '<div class="lnkrow"><button type="button" class="lnk" id="openProg">' + rid('C4.3') + lnk('Beispielprogramm ansehen') + '</button></div>' +
+        panel('tp1', 'tab1', c4.one) +
+        panel('tp2', 'tab2', c4.group) +
+        '<div class="lnkrow"><button type="button" class="lnk" id="openProg">' + lnk(c4.program_link) + '</button></div>' +
       '</div>');
     s4.id = 'sec-c4'; pg.appendChild(s4);
 
     /* C10 · Warum unsere Kund:innen zu uns kommen */
     var s10 = el('section', 'band',
       '<div class="wrap">' +
-        '<h2>' + rid('C10') + 'Warum unsere Kund:innen zu uns kommen</h2>' +
-        '<p class="intro">' + rid('C10.0') + 'Das finden Sie bei uns — und darin unterscheiden wir uns.</p>' +
+        '<h2>' + c10.title + '</h2>' +
+        '<p class="intro">' + c10.intro + '</p>' +
         '<div class="c10grid">' +
-          '<ul class="kwl">' +
-            '<li><b>Mit Sinn</b> — KI, die den Menschen stärkt, nicht ersetzt: für einen gezielten und bewussten Einsatz.</li>' +
-            '<li><b>Zielorientiert</b> — Inhalte, die auf Ihre Bedürfnisse zugeschnitten sind.</li>' +
-            '<li><b>Strukturiert</b> — ein Programm mit rotem Faden.</li>' +
-            '<li><b>Verständlich</b> — pädagogisch statt technisch.</li>' +
-          '</ul>' +
+          '<ul class="kwl">' + kv(c10.items) + '</ul>' +
           '<div>' +
-            '<div class="quote">«Man lernt nicht nur, einen Prompt zu schreiben — man lernt vor allem, die KI zu hinterfragen und sie mit Abstand zu nutzen.»<small>Agathe G., Coach — Workshop A.I., Ai, Aie! (Mai 2026)</small></div>' +
-            '<div class="lnkrow"><a class="lnk" href="#testimonials"><span class="lt">Weitere Stimmen aus den Workshops</span><span class="ar" aria-hidden="true">→</span></a></div>' +
+            '<div class="quote">«' + c10.quote + '»<small>' + c10.quote_by + '</small></div>' +
+            '<div class="lnkrow"><a class="lnk" href="#testimonials"><span class="lt">' + c10.more_link + '</span><span class="ar" aria-hidden="true">→</span></a></div>' +
           '</div>' +
         '</div>' +
         '<div class="c10foot">' +
-          '<a class="lnk" href="#ueber-mich"><span class="lt">Mehr über Gilles F.</span><span class="ar" aria-hidden="true">→</span></a>' +
-          '<p class="note">Erstgespräch, Workshops und Einzelbegleitung: auf Deutsch, Französisch oder Englisch.</p>' +
+          '<a class="lnk" href="#ueber-mich"><span class="lt">' + c10.about_link + '</span><span class="ar" aria-hidden="true">→</span></a>' +
+          '<p class="note">' + c10.note + '</p>' +
         '</div>' +
       '</div>');
     s10.id = 'sec-c10'; pg.appendChild(s10);
@@ -1078,11 +1014,11 @@
     /* C6 · Passage à l'action */
     var s6 = el('section', 'band alt',
       '<div class="wrap ctab">' +
-        '<p class="lead2">' + rid('C6.1') + 'Lassen Sie uns gemeinsam über Ihren Bedarf sprechen.</p>' +
-        '<p>' + rid('C6.2') + 'In einem ersten Austausch besprechen wir Ihre Situation (allein oder im Team), Ihre Schwerpunktthemen, Ihre Verfügbarkeit sowie Ihre Ziele und Erwartungen.<br>Das Programm (Inhalt, Rhythmus) erarbeiten wir gemeinsam.</p>' +
-        '<a class="btn btn-primary" href="mailto:gilles.forestier@icloud.com">' + rid('C6.3') + 'Erstgespräch vereinbaren</a>' +
-        '<span class="small">Erstgespräch 20 Minuten, kostenlos und unverbindlich · Antwort innerhalb von 48 Stunden</span>' +
-        '<p class="ps">' + rid('C6.4') + '<span class="pslab">Finanzierung gefragt?</span> Sie möchten Hilfe dabei, die für Sie passenden Förderungen zu identifizieren? Wir begleiten Sie dabei.</p>' +
+        '<p class="lead2">' + c6.lead + '</p>' +
+        '<p>' + c6.text + '</p>' +
+        '<a class="btn btn-primary" href="mailto:' + D.contact.email + '">' + D.shared.first_call + '</a>' +
+        '<span class="small">' + D.shared.first_note + '</span>' +
+        '<p class="ps"><span class="pslab">' + c6.fin_label + '</span> ' + c6.fin_text + '</p>' +
       '</div>');
     s6.id = 'sec-c6'; pg.appendChild(s6);
 
@@ -1238,11 +1174,11 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = $('formMsg'), b = f.querySelector('button[type="submit"]');
-      b.disabled = true; m.textContent = 'Wird gesendet …';
+      b.disabled = true; m.textContent = D.form.sending;
       var body = new URLSearchParams(new FormData(f)).toString();
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); m.textContent = 'Danke für Ihre Nachricht — ich antworte innerhalb von 48 Stunden.'; })
-        .catch(function () { m.textContent = 'Das Senden hat nicht geklappt. Bitte schreiben Sie mir direkt per E-Mail: gilles.forestier@icloud.com'; })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); m.textContent = D.form.thanks; })
+        .catch(function () { m.textContent = D.form.error + ' ' + D.contact.email; })
         .then(function () { b.disabled = false; });
     });
   })();
